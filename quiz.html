@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Your Quiz!</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .quiz-page-content {
+            padding: 50px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .quiz-page-content h1 {
+            color: #2980b9;
+            font-size: 2.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="quiz-page-content">
+        <h1 id="quiz-title">Loading Quiz...</h1>
+        <p id="quiz-info">Please wait while we prepare your challenge.</p>
+        <a href="index.html" class="cta-button">Back to Home</a>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get the URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const quizLevel = urlParams.get('level');
+
+            const quizTitle = document.getElementById('quiz-title');
+            const quizInfo = document.getElementById('quiz-info');
+
+            if (quizLevel) {
+                // Capitalize the first letter for display
+                const formattedLevel = quizLevel.charAt(0).toUpperCase() + quizLevel.slice(1);
+                quizTitle.textContent = `Starting the ${formattedLevel} Quiz!`;
+                quizInfo.textContent = `You selected the ${formattedLevel} level. The quiz will begin shortly.`;
+            } else {
+                quizTitle.textContent = 'Quiz Not Found';
+                quizInfo.textContent = 'No quiz level was selected. Please go back and try again.';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eco-Us Quizzes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans">
+
+  <!-- Header -->
+  <header class="bg-green-600 text-white p-6 text-center">
+    <h1 class="text-3xl font-bold">🌍 Eco-Us Quizzes</h1>
+    <p class="mt-2">Choose a topic and test your eco-knowledge!</p>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto py-10 px-6 space-y-10">
+
+    <!-- Reusable Quiz Section Template -->
+    <section>
+      <details class="border rounded-lg p-4 bg-white dark:bg-gray-800 shadow-sm">
+        <summary class="text-xl font-bold cursor-pointer">🌡️ Climate Change & Pollution</summary>
+        <form class="quiz space-y-6 mt-4" data-quiz="climate">
+          <!-- 10 questions -->
+          <div>
+            <p class="font-semibold">1. Which of these gases traps the most heat in the atmosphere?</p>
+            <label><input type="radio" name="q1" value="c"> Carbon Dioxide</label><br>
+            <label><input type="radio" name="q1" value="a"> Oxygen</label><br>
+            <label><input type="radio" name="q1" value="b"> Nitrogen</label><br>
+            <label><input type="radio" name="q1" value="d"> Argon</label>
+          </div>
+          <!-- (Add remaining 9 questions for Climate Change here in same pattern) -->
+          <button type="button" onclick="checkQuiz('climate')" class="mt-4 px-6 py-2 bg-green-600 text-white rounded-lg">Submit</button>
+          <p id="result-climate" class="mt-2 font-bold"></p>
+        </form>
+      </details>
+    </section>
+
+    <!-- Waste Management -->
+    <section>
+      <details class="border rounded-lg p-4 bg-white dark:bg-gray-800 shadow-sm">
+        <summary class="text-xl font-bold cursor-pointer">♻️ Waste Management & Recycling</summary>
+        <form class="quiz space-y-6 mt-4" data-quiz="waste">
+          <div>
+            <p class="font-semibold">1. What does the first “R” in 3Rs stand for?</p>
+            <label><input type="radio" name="q1" value="a"> Reduce</label><br>
+            <label><input type="radio" name="q1" value="b"> Reuse</label><br>
+            <label><input type="radio" name="q1" value="c"> Recycle</label><br>
+            <label><input type="radio" name="q1" value="d"> Repair</label>
+          </div>
+          <!-- (Add remaining 9 questions for Waste Management here) -->
+          <button type="button" onclick="checkQuiz('waste')" class="mt-4 px-6 py-2 bg-green-600 text-white rounded-lg">Submit</button>
+          <p id="result-waste" class="mt-2 font-bold"></p>
+        </form>
+      </details>
+    </section>
+
+    <!-- Water Conservation -->
+    <section>
+      <details class="border rounded-lg p-4 bg-white dark:bg-gray-800 shadow-sm">
+        <summary class="text-xl font-bold cursor-pointer">💧 Water Conservation</summary>
+        <form class="quiz space-y-6 mt-4" data-quiz="water">
+          <div>
+            <p class="font-semibold">1. Which method saves the most water in agriculture?</p>
+            <label><input type="radio" name="q1" value="b"> Drip irrigation</label><br>
+            <label><input type="radio" name="q1" value="a"> Flood irrigation</label><br>
+            <label><input type="radio" name="q1" value="c"> Sprinkler irrigation</label><br>
+            <label><input type="radio" name="q1" value="d"> Hand watering</label>
+          </div>
+          <!-- (Add remaining 9 questions for Water Conservation here) -->
+          <button type="button" onclick="checkQuiz('water')" class="mt-4 px-6 py-2 bg-green-600 text-white rounded-lg">Submit</button>
+          <p id="result-water" class="mt-2 font-bold"></p>
+        </form>
+      </details>
+    </section>
+
+    <!-- Forests & Biodiversity -->
+    <section>
+      <details class="border rounded-lg p-4 bg-white dark:bg-gray-800 shadow-sm">
+        <summary class="text-xl font-bold cursor-pointer">🌳 Forests & Biodiversity</summary>
+        <form class="quiz space-y-6 mt-4" data-quiz="forest">
+          <div>
+            <p class="font-semibold">1. Forests are called:</p>
+            <label><input type="radio" name="q1" value="b"> Lungs of Earth</label><br>
+            <label><input type="radio" name="q1" value="a"> Heart of Earth</label><br>
+            <label><input type="radio" name="q1" value="c"> Skin of Earth</label><br>
+            <label><input type="radio" name="q1" value="d"> Brain of Earth</label>
+          </div>
+          <!-- (Add remaining 9 questions for Forests here) -->
+          <button type="button" onclick="checkQuiz('forest')" class="mt-4 px-6 py-2 bg-green-600 text-white rounded-lg">Submit</button>
+          <p id="result-forest" class="mt-2 font-bold"></p>
+        </form>
+      </details>
+    </section>
+
+    <!-- Lifestyle & Habits -->
+    <section>
+      <details class="border rounded-lg p-4 bg-white dark:bg-gray-800 shadow-sm">
+        <summary class="text-xl font-bold cursor-pointer">🚶 Sustainable Lifestyle & Habits</summary>
+        <form class="quiz space-y-6 mt-4" data-quiz="lifestyle">
+          <div>
+            <p class="font-semibold">1. Which transport method is most eco-friendly?</p>
+            <label><input type="radio" name="q1" value="a"> Bicycle</label><br>
+            <label><input type="radio" name="q1" value="b"> Car</label><br>
+            <label><input type="radio" name="q1" value="c"> Motorcycle</label><br>
+            <label><input type="radio" name="q1" value="d"> Taxi</label>
+          </div>
+          <!-- (Add remaining 9 questions for Lifestyle here) -->
+          <button type="button" onclick="checkQuiz('lifestyle')" class="mt-4 px-6 py-2 bg-green-600 text-white rounded-lg">Submit</button>
+          <p id="result-lifestyle" class="mt-2 font-bold"></p>
+        </form>
+      </details>
+    </section>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    const correctAnswers = {
+      climate: { q1: "c" },   // Add all 10 answers
+      waste: { q1: "a" },     // Add all 10 answers
+      water: { q1: "b" },     // Add all 10 answers
+      forest: { q1: "b" },    // Add all 10 answers
+      lifestyle: { q1: "a" }  // Add all 10 answers
+    };
+
+    function checkQuiz(topic) {
+      const quiz = document.querySelector(`form[data-quiz="${topic}"]`);
+      const answers = correctAnswers[topic];
+      let score = 0, total = Object.keys(answers).length;
+
+      for (let q in answers) {
+        let selected = quiz.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) score++;
+      }
+
+      document.getElementById(`result-${topic}`).innerText =
+        `You scored ${score} out of ${total}! 🌱 Eco-Points: ${score * 10}`;
+    }
+  </script>
+</body>
+</html>
